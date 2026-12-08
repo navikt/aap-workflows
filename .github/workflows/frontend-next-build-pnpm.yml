@@ -42,8 +42,8 @@ jobs:
       # Nødvendig for å koble til Navikt GPR. Erstatter gammelt oppsett for NODE_AUTH_TOKEN.
       pnpm_config__auth: '{"https://npm.pkg.github.com":{"@navikt":{"authToken":"${{ secrets.READER_TOKEN }}"}}}'
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/setup@v3.2.0
         with:
           runtime: node@26
           cache: true
@@ -52,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Cache Next.js build cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        uses: actions/cache@v6.1.0
         with:
           path: ${{ github.workspace }}/.next/cache
           key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml', '**/pnpm-workspace.yaml') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
@@ -74,7 +74,7 @@ jobs:
         run: pnpm run build
 
       - name: Upload static files to NAV CDN
-        uses: nais/deploy/actions/cdn-upload/v2@427e29c94d911626a023a76f402f6dcae1f840b7 # master
+        uses: nais/deploy/actions/cdn-upload/v2@v3
         if: ${{ inputs.cdn == true }}
         with:
           team: aap
@@ -90,7 +90,7 @@ jobs:
 
       - name: Cache playwright browsers
         if: ${{ inputs.playwright == true }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-browsers-${{ env.PLAYWRIGHT_VERSION }}
