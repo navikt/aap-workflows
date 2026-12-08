@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 26
           registry-url: https://npm.pkg.github.com
@@ -58,7 +58,7 @@ jobs:
         shardIndex: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 26
           registry-url: https://npm.pkg.github.com
@@ -90,7 +90,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 26
           registry-url: https://npm.pkg.github.com
@@ -126,7 +126,7 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 26
           registry-url: https://npm.pkg.github.com
@@ -160,7 +160,7 @@ jobs:
           source: ./.next/static
           destination: /${{ inputs.appname }}/_next
 
-      - uses: nais/docker-build-push@v0
+      - uses: nais/docker-build-push@v1
         with:
           team: aap
           image_suffix: ${{ matrix.cluster }}
