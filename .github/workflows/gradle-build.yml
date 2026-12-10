@@ -110,7 +110,7 @@ jobs:
                     'with-enums': ${{ inputs.typescript-enums }}
                 }
               })
-      - uses: dorny/test-reporter@v3.2.0
+      - uses: dorny/test-reporter@v3.3.1
         if: success() || failure()
         with:
           name: test
