@@ -55,7 +55,7 @@ jobs:
           java-version: ${{ inputs.jdk }}
           distribution: "temurin"
 
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           # Generate and submit a dependency graph (transitive dependencies)
           dependency-graph: generate-and-submit
@@ -66,7 +66,7 @@ jobs:
           GRADLE_BUILD_ACTION_CACHE_DEBUG_ENABLED: ${{ inputs.debug }}
 
       - name: Generate and submit dependency graph
-        uses: gradle/actions/dependency-submission@v6.4.1
+        uses: gradle/actions/dependency-submission@v6.5.0
 
       - run: ./gradlew test app:buildFatJar --continue
         env:
